@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Vrai ou IA ? — Mirokaï Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<div id="app">
+
+  <!-- HERO -->
+  <section id="screen-hero" class="screen active">
+    <div class="scan-grid"></div>
+    <div id="hero-3d"></div>
+    <span class="float-buddy clickable" id="buddy-astro" style="top:14%;left:8%;animation-duration:6s;" title="Astuce">🧑‍🚀</span>
+    <span class="float-buddy" style="top:20%;right:9%;animation-duration:4.5s;animation-name:floatY2;">👾</span>
+    <span class="float-buddy clickable" id="buddy-sat" style="top:58%;left:6%;animation-duration:7s;" title="Astuce">🛰️</span>
+    <div class="topbar"><b>MIROKAÏ EXPERIENCE</b>&nbsp;·&nbsp;Atelier Intelligence Artificielle</div>
+    <div class="hero-content">
+      <div class="eyebrow">Module interactif · à partir de 8 ans</div>
+      <h1>VRAI <span class="or">ou</span> <span class="glitch">GÉNÉRÉ&nbsp;?</span></h1>
+      <p class="lede">Des photos, des vidéos, des visages, des paysages... certains sont bien réels, d'autres n'ont jamais existé : ils ont été inventés par une intelligence artificielle. À toi de les démasquer.</p>
+      <button class="btn-primary" id="btn-start">Lancer l'enquête</button>
+      <div class="hero-stats">4 MISSIONS · PHOTOS & VIDÉOS · ★ ~6 MIN</div>
+    </div>
+    <div class="scroll-cue"><span></span>SCANNE POUR COMMENCER</div>
+  </section>
+
+  <!-- NAME -->
+  <section id="screen-name" class="screen">
+    <span class="float-buddy" style="top:12%;right:12%;animation-duration:5.5s;">🤖</span>
+    <div class="name-card">
+      <span class="m-icon-big">🕵️</span>
+      <h2>Comment dois-je t'appeler, détective ?</h2>
+      <p>Ton prénom apparaîtra sur ton bilan final.</p>
+      <input type="text" id="input-username" placeholder="Ton prénom" maxlength="18" autocomplete="off">
+      <button class="btn-primary" id="btn-confirm-name" style="width:100%;">C'est parti !</button>
+    </div>
+  </section>
+
+  <!-- MISSIONS -->
+  <section id="screen-missions" class="screen">
+    <span class="float-buddy" style="top:8%;right:7%;animation-duration:6.5s;animation-name:floatY2;">🚀</span>
+    <span class="float-buddy" style="top:65%;left:5%;animation-duration:5s;">👽</span>
+    <div class="topbar"><b>MIROKAÏ EXPERIENCE</b>&nbsp;·&nbsp;Choix de mission</div>
+    <div class="section-head" style="margin-top:40px;">
+      <h2 id="missions-greeting">Choisis ta mission</h2>
+      <p>Chaque mission te met face à des images (et des vidéos !). Observe, réfléchis, et décide : réel ou généré par IA ?</p>
+    </div>
+    <div class="mission-grid" id="mission-grid"></div>
+  </section>
+
+  <!-- GAME -->
+  <section id="screen-game" class="screen">
+    <span class="float-buddy" style="top:4%;right:3%;font-size:1.5rem;animation-duration:5s;animation-name:floatY2;">🛸</span>
+    <div class="game-hud">
+      <div class="hud-mission">Mission&nbsp;: <b id="hud-mission-name">—</b></div>
+      <div id="progress-dots"></div>
+      <div class="hud-right">
+        <div class="hud-score">SCORE <b id="hud-score">0</b></div>
+        <div class="hud-streak">🔥<b id="hud-streak">0</b></div>
+      </div>
+    </div>
+    <div class="timer-bar-wrap"><div id="timer-bar"></div></div>
+
+    <div class="scanner-stage">
+      <div class="scanner-frame" id="scanner-frame">
+        <span class="bracket tl"></span><span class="bracket tr"></span>
+        <span class="bracket bl"></span><span class="bracket br"></span>
+        <div class="scan-laser" id="scan-laser"></div>
+        <span class="media-type-tag" id="media-type-tag">Photo</span>
+        <div id="round-media"></div>
+        <div class="verdict-badge" id="verdict-badge"></div>
+      </div>
+    </div>
+
+    <div class="choice-row" id="choice-row">
+      <button class="choice-btn choice-real" data-choice="real"><span class="choice-icon">📷</span>C'est RÉEL</button>
+      <button class="choice-btn choice-ai" data-choice="ai"><span class="choice-icon">🤖</span>Généré par IA</button>
+    </div>
+
+    <div class="reveal-panel" id="reveal-panel">
+      <div class="reveal-result" id="reveal-result"></div>
+      <div class="reveal-credit" id="reveal-credit"></div>
+      <p class="reveal-tip" id="reveal-tip"></p>
+      <button class="btn-primary" id="btn-next">Continuer</button>
+    </div>
+  </section>
+
+  <!-- MISSION END -->
+  <section id="screen-mission-end" class="screen">
+    <span class="float-buddy" style="top:10%;left:8%;animation-duration:6s;">🎉</span>
+    <div class="result-card">
+      <div class="result-stars" id="mend-stars">★★★</div>
+      <h2 class="badge-title" id="mend-title">Mission réussie</h2>
+      <div class="result-score"><span id="mend-score">0</span>/4</div>
+      <div class="result-label">bonnes réponses</div>
+      <div class="result-tip-list" id="mend-tips"></div>
+      <div class="result-actions">
+        <button class="btn-primary" id="btn-next-mission">Mission suivante</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section id="screen-final" class="screen">
+    <span class="float-buddy" style="top:9%;left:7%;animation-duration:5.5s;">🏆</span>
+    <span class="float-buddy" style="top:14%;right:8%;animation-duration:6.5s;animation-name:floatY2;">🚀</span>
+    <div class="result-card">
+      <div class="eyebrow" id="final-eyebrow">Enquête terminée</div>
+      <h2 class="badge-title" id="final-badge">Détective IA</h2>
+      <div class="result-score"><span id="final-score">0</span>/18</div>
+      <div class="result-label" id="final-label">bonnes réponses au total</div>
+      <div class="result-bars" id="final-bars"></div>
+      <div class="result-tip-list" id="final-tips"></div>
+      <div class="result-actions">
+        <button class="btn-primary" id="btn-replay">Rejouer</button>
+        <button class="btn-ghost" id="btn-missions-again">Revoir les missions</button>
+      </div>
+    </div>
+    <footer class="credits">
+     MIROKAÏ EXPERIENCE 2026
+    </footer>
+  </section>
+
+</div>
+
+<div class="mascot-bubble" id="mascot-bubble"><span class="m-face">🤖</span><span id="mascot-text"></span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
